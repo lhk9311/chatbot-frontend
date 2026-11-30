@@ -588,7 +588,10 @@ function App() {
                     className="chat-input"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter") sendMessage(); }}
+                    onKeyDown={(e) => {
+                      // 한글 입력 중(IME 조합 중) Enter 는 무시 → 마지막 글자 중복 전송 방지
+                      if (e.key === "Enter" && !e.nativeEvent.isComposing) sendMessage();
+                    }}
                     placeholder="예) 신청 어떻게 하나요?"
                 />
                 <button className="send-btn" onClick={() => sendMessage()}>전송</button>
